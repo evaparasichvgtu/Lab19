@@ -57,8 +57,6 @@ struct flight
 
 typedef struct flight Flight;
 
-int task_1();
-int task_2();
 int task_3();
 Flight get_flight();
 int writefile(char* fname, Flight* arr, int size);
@@ -66,79 +64,9 @@ int writefile(char* fname, Flight* arr, int size);
 int main()
 {
     setlocale(LC_ALL, "Rus");
-    // task_1();
-    // task_2();
+
     task_3();
     return 0;
-}
-
-int task_1()
-{
-    char fname[20] = "number.txt";
-    FILE* out;
-    puts("создание файла");
-    if ((out = fopen(fname, "at")) == NULL)
-    {
-        printf("ошибка открытия файла");
-        return 0;
-    }
-    fprintf(out, "\n%.2f", 12.56);
-    fclose(out);
-    return 1;
-}
-
-int task_2()
-{
-    char fname2[20] = "temp.txt";
-    FILE* f;
-    int choice;
-    double start_x, end_x, step, x, fx;
-
-    printf("функция: y = x^3 + 3*x^2 - 3\n");
-    printf("введите границы интервала: \n");
-    scanf("%lf %lf", &start_x, &end_x);
-    printf("введите шаг табуляции: \n");
-    scanf("%lf", &step);
-
-    printf("1 - запись в новый файл\n");
-    printf("2 - дозапись в существующий файл\n");
-    printf("выберите действие: \n");
-    scanf(" %d", &choice);
-
-    switch (choice)
-    {
-    case 1:
-        f = fopen(fname2, "wt");
-        break;
-    case 2:
-        f = fopen(fname2, "at");
-        break;
-    default:
-        printf("неверный выбор");
-        return 0;
-    }
-
-    if (f == NULL)
-    {
-        printf("ошибка открытия файла");
-        return 0;
-    }
-
-    fprintf(f, "-------------------\n");
-    fprintf(f, "|   x   |  f(x)   |\n");
-    fprintf(f, "-------------------\n");
-
-    for (x = start_x; x <= end_x + 0.000000001; x += step)
-    {
-        fx = pow(x, 3) + 3 * pow(x, 2) - 3;
-        fprintf(f, "| %5.2f | %7.2f |\n", x, fx);
-    }
-
-    fprintf(f, "-------------------\n");
-    fclose(f);
-    printf("результаты записаны в файл\n");
-
-    return 1;
 }
 
 int task_3()
